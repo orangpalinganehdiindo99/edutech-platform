@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduTech Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>EduTech</h1>
+    <div id="auth-box">
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Password (min. 6 karakter)">
+      <button id="btn-login">Masuk</button>
+      <button id="btn-register" class="secondary">Daftar</button>
+      <p id="msg"></p>
+    </div>
+    <div id="app-box" hidden>
+      <p>Halo, <strong id="user-email"></strong></p>
+      <button id="btn-logout" class="secondary">Keluar</button>
+    </div>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
