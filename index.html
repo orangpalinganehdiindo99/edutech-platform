@@ -9,6 +9,7 @@
 <body>
   <main class="card">
     <h1>EduTech</h1>
+
     <div id="auth-box">
       <input id="email" type="email" placeholder="Email">
       <input id="password" type="password" placeholder="Password (min. 6 karakter)">
@@ -16,8 +17,24 @@
       <button id="btn-register" class="secondary">Daftar</button>
       <p id="msg"></p>
     </div>
+
     <div id="app-box" hidden>
       <p>Halo, <strong id="user-email"></strong></p>
+
+      <h2>Mata Pelajaran</h2>
+      <input id="subject-name" placeholder="Nama mapel (mis. Matematika)">
+      <input id="subject-target" type="number" min="1" placeholder="Target jam/minggu">
+      <button id="btn-add-subject">Tambah Mapel</button>
+
+      <h2>Catat Sesi Belajar</h2>
+      <select id="session-subject"></select>
+      <input id="session-minutes" type="number" min="1" placeholder="Durasi (menit)">
+      <input id="session-score" type="number" min="0" max="100" placeholder="Skor (opsional)">
+      <button id="btn-add-session">Simpan Sesi</button>
+
+      <h2>Progres</h2>
+      <div id="progress-list"></div>
+
       <button id="btn-logout" class="secondary">Keluar</button>
     </div>
   </main>
