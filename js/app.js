@@ -4,6 +4,7 @@ import {
   signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { addSubject, addSession, loadAll } from "./tracker.js";
+import { renderDashboard } from "./dashboard.js";
 
 const $ = (id) => document.getElementById(id);
 const showMsg = (t) => { $("msg").textContent = t; };
@@ -56,6 +57,8 @@ async function render() {
       <small>${hours.toFixed(1)} / ${s.targetHours} jam · ${mine.length} sesi · rata-rata skor: ${avg}</small>
     </div>`;
   }).join("") : "<small>Belum ada mapel.</small>";
+
+  renderDashboard(subjects, sessions);
 }
 
 onAuthStateChanged(auth, (user) => {

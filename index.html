@@ -20,6 +20,14 @@
 
     <div id="app-box" hidden>
       <p>Halo, <strong id="user-email"></strong></p>
+      <div class="summary">
+        <div><b id="sum-hours">0</b><small>Total jam</small></div>
+        <div><b id="sum-sessions">0</b><small>Sesi</small></div>
+        <div><b id="sum-avg">-</b><small>Rata-rata skor</small></div>
+      </div>
+      <h2>Analitik</h2>
+      <div class="chart-box"><canvas id="chart-hours"></canvas></div>
+      <div class="chart-box"><canvas id="chart-scores"></canvas></div>
 
       <h2>Mata Pelajaran</h2>
       <input id="subject-name" placeholder="Nama mapel (mis. Matematika)">
@@ -38,6 +46,7 @@
       <button id="btn-logout" class="secondary">Keluar</button>
     </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -11,3 +11,8 @@ button.secondary { background: #e2e8f0; color: #0f172a; }
 .bar { background: #e2e8f0; border-radius: 99px; height: 8px; margin: .4rem 0; overflow: hidden; }
 .bar > div { background: #16a34a; height: 100%; }
 .item small { color: #475569; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1rem 0; }
+.summary div { background: #f1f5f9; border-radius: 8px; padding: .7rem; text-align: center; }
+.summary b { display: block; font-size: 1.4rem; }
+.summary small { color: #475569; }
+.chart-box { position: relative; height: 220px; margin-bottom: 1rem; }
