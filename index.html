@@ -30,7 +30,22 @@
       <div class="chart-box"><canvas id="chart-scores"></canvas></div>
 
       <h2>Mata Pelajaran</h2>
-      <input id="subject-name" placeholder="Nama mapel (mis. Matematika)">
+      <button id="btn-seed" class="secondary">Tambah Paket Soal Bawaan</button>
+      <input id="subject-name" list="mapel-list" placeholder="Nama mapel (pilih atau ketik sendiri)">
+      <datalist id="mapel-list">
+        <option value="Matematika"></option>
+        <option value="IPA"></option>
+        <option value="IPS"></option>
+        <option value="Bahasa Inggris"></option>
+        <option value="Bahasa Indonesia"></option>
+        <option value="Bahasa Mandarin"></option>
+      </datalist>
+      <select id="subject-level">
+        <option value="SMP">SMP</option>
+        <option value="SMA">SMA</option>
+        <option value="Kuliah">Kuliah</option>
+        <option value="Umum">Umum</option>
+      </select>
       <input id="subject-target" type="number" min="1" placeholder="Target jam/minggu">
       <button id="btn-add-subject">Tambah Mapel</button>
 
@@ -38,6 +53,29 @@
       <select id="topic-subject"></select>
       <input id="topic-name" placeholder="Nama topik (mis. Integral)">
       <button id="btn-add-topic">Tambah Topik</button>
+
+      <h2>Bank Soal</h2>
+      <select id="q-topic"></select>
+      <input id="q-text" placeholder="Pertanyaan">
+      <input id="q-opt0" placeholder="Opsi A">
+      <input id="q-opt1" placeholder="Opsi B">
+      <input id="q-opt2" placeholder="Opsi C">
+      <input id="q-opt3" placeholder="Opsi D">
+      <select id="q-correct">
+        <option value="0">Jawaban benar: A</option>
+        <option value="1">Jawaban benar: B</option>
+        <option value="2">Jawaban benar: C</option>
+        <option value="3">Jawaban benar: D</option>
+      </select>
+      <input id="q-explanation" placeholder="Kenapa jawaban itu benar (opsional)">
+      <input id="q-solution" placeholder="Cara mengerjakan kalau salah (opsional)">
+      <button id="btn-add-question">Simpan Soal</button>
+
+      <h2>Kuis</h2>
+      <select id="quiz-topic"></select>
+      <button id="btn-start-quiz">Mulai Kuis</button>
+      <div id="quiz-area"></div>
+      <div id="quiz-history"></div>
 
       <h2>Catat Sesi Belajar</h2>
       <select id="session-subject"></select>

@@ -6,6 +6,8 @@ import {
 import { addSubject, addSession, addTopic, setTopicStatus, loadAll } from "./tracker.js";
 import { renderDashboard } from "./dashboard.js";
 import { setContext, initAssistant } from "./assistant.js";
+import { setQuizContext, initQuiz } from "./quiz.js";
+import { seedStarter } from "./seed.js";
 
 const $ = (id) => document.getElementById(id);
 const showMsg = (t) => { $("msg").textContent = t; };
@@ -13,8 +15,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const STATUS = { belum: "Belum", sedang: "Sedang", selesai: "Selesai" };
 let currentUid = null;
+let cache = { subjects: [] };
 
 initAssistant();
+initQuiz(() => render());
 
 $("btn-register").onclick = async () => {
   try { await createUserWithEmailAndPassword(auth, $("email").value, $("password").value); }
@@ -29,9 +33,23 @@ $("btn-logout").onclick = () => signOut(auth);
 $("btn-add-subject").onclick = async () => {
   const name = $("subject-name").value.trim();
   const target = Number($("subject-target").value);
+  const level = $("subject-level").value;
   if (!name || !target) return alert("Isi nama mapel dan target jam.");
-  await addSubject(currentUid, name, target);
+  await addSubject(currentUid, name, target, level);
   $("subject-name").value = ""; $("subject-target").value = "";
+  render();
+};
+
+$("btn-seed").onclick = async () => {
+  if (cache.subjects.some((s) => s.source === "bawaan")) {
+    return alert("Paket soal bawaan sudah ditambahkan.");
+  }
+  $("btn-seed").disabled = true;
+  $("btn-seed").textContent = "Menambahkan...";
+  try { await seedStarter(currentUid); }
+  catch (e) { alert("Gagal: " + e.message); }
+  $("btn-seed").disabled = false;
+  $("btn-seed").textContent = "Tambah Paket Soal Bawaan";
   render();
 };
 
@@ -62,9 +80,11 @@ $("progress-list").addEventListener("change", async (e) => {
 });
 
 async function render() {
-  const { subjects, sessions, topics } = await loadAll(currentUid);
+  const { subjects, sessions, topics, questions, quizzes } = await loadAll(currentUid);
+  cache = { subjects };
 
-  const opts = subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  const opts = subjects.map(s =>
+    `<option value="${s.id}">${esc(s.name)}${s.level ? " (" + esc(s.level) + ")" : ""}</option>`).join("");
   $("session-subject").innerHTML = opts;
   $("topic-subject").innerHTML = opts;
 
@@ -89,7 +109,7 @@ async function render() {
       : "";
 
     return `<div class="item">
-      <b>${esc(s.name)}</b>
+      <b>${esc(s.name)}</b> ${s.level ? `<span class="badge">${esc(s.level)}</span>` : ""}
       <div class="bar"><div style="width:${pct}%"></div></div>
       <small>${hours.toFixed(1)} / ${s.targetHours} jam · ${mine.length} sesi · rata-rata skor: ${avg}</small>
       ${topicHtml}
@@ -97,7 +117,8 @@ async function render() {
   }).join("") : "<small>Belum ada mapel.</small>";
 
   renderDashboard(subjects, sessions);
-  setContext(subjects, sessions, topics);
+  setQuizContext(currentUid, subjects, topics, questions, quizzes);
+  setContext(subjects, sessions, topics, quizzes);
 }
 
 onAuthStateChanged(auth, (user) => {

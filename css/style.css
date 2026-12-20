@@ -23,3 +23,15 @@ button.secondary { background: #e2e8f0; color: #0f172a; }
 .topics { margin-top: .5rem; border-top: 1px dashed #e2e8f0; padding-top: .5rem; }
 .topic { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .4rem; font-size: .92rem; }
 .topic select { width: auto; margin: 0; padding: .3rem .5rem; font-size: .85rem; }
+.qbox { border: 1px solid #e2e8f0; border-radius: 8px; margin: 0 0 .6rem; padding: .6rem; }
+.qbox legend { font-weight: 600; font-size: .95rem; padding: 0 .3rem; }
+.opt { display: flex; align-items: center; gap: .5rem; margin: .35rem 0; font-size: .92rem; cursor: pointer; }
+.opt input { width: auto; margin: 0; }
+.result { background: #f1f5f9; border-radius: 8px; padding: .8rem; margin-bottom: .6rem; text-align: center; font-size: 1.1rem; }
+.rev { font-size: .9rem; padding: .4rem .6rem; border-radius: 8px; margin-bottom: .4rem; }
+.rev.ok { background: #dcfce7; }
+.rev.no { background: #fee2e2; }
+#quiz-history { margin-top: .6rem; }
+.badge { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 99px; padding: .1rem .55rem; font-size: .72rem; font-weight: 600; vertical-align: middle; }
+.rev small { display: block; margin-top: .25rem; line-height: 1.4; }
+#btn-seed { margin-bottom: 1rem; }
