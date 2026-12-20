@@ -20,3 +20,6 @@ button.secondary { background: #e2e8f0; color: #0f172a; }
 .msg { padding: .5rem .7rem; border-radius: 10px; margin-bottom: .4rem; max-width: 85%; white-space: pre-line; font-size: .92rem; }
 .msg.me { background: #2563eb; color: #fff; margin-left: auto; }
 .msg.bot { background: #e2e8f0; color: #0f172a; }
+.topics { margin-top: .5rem; border-top: 1px dashed #e2e8f0; padding-top: .5rem; }
+.topic { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .4rem; font-size: .92rem; }
+.topic select { width: auto; margin: 0; padding: .3rem .5rem; font-size: .85rem; }
