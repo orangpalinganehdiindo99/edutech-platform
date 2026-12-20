@@ -5,10 +5,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { addSubject, addSession, loadAll } from "./tracker.js";
 import { renderDashboard } from "./dashboard.js";
+import { setContext, initAssistant } from "./assistant.js";
 
 const $ = (id) => document.getElementById(id);
 const showMsg = (t) => { $("msg").textContent = t; };
 let currentUid = null;
+
+initAssistant();
 
 $("btn-register").onclick = async () => {
   try { await createUserWithEmailAndPassword(auth, $("email").value, $("password").value); }
@@ -59,6 +62,7 @@ async function render() {
   }).join("") : "<small>Belum ada mapel.</small>";
 
   renderDashboard(subjects, sessions);
+  setContext(subjects, sessions);
 }
 
 onAuthStateChanged(auth, (user) => {
