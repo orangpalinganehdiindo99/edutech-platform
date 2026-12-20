@@ -13,8 +13,9 @@ export function renderDashboard(subjects, sessions) {
   $("sum-avg").textContent = avg;
 
   if (typeof Chart === "undefined") return;
+  Chart.defaults.color = "#8a766a";
+  Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
 
-  // Bar: jam belajar per mapel
   if (barChart) barChart.destroy();
   barChart = new Chart($("chart-hours"), {
     type: "bar",
@@ -25,13 +26,19 @@ export function renderDashboard(subjects, sessions) {
         data: subjects.map(s =>
           sessions.filter(x => x.subjectId === s.id)
             .reduce((a, x) => a + x.minutes, 0) / 60),
-        backgroundColor: "#2563eb"
+        backgroundColor: ["#c8745a", "#9cb19a", "#8fa6ba", "#d4a94e", "#e3a98f", "#b5c4b1"],
+        borderRadius: 10,
+        borderSkipped: false
       }]
     },
-    options: { responsive: true, maintainAspectRatio: false }
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { grid: { color: "#e8ddcb" }, beginAtZero: true } }
+    }
   });
 
-  // Line: tren skor
   const sorted = [...scored].sort((a, b) => a.date.localeCompare(b.date));
   if (lineChart) lineChart.destroy();
   lineChart = new Chart($("chart-scores"), {
@@ -41,14 +48,19 @@ export function renderDashboard(subjects, sessions) {
       datasets: [{
         label: "Skor",
         data: sorted.map(x => x.score),
-        borderColor: "#16a34a",
-        tension: 0.3
+        borderColor: "#7a9b76",
+        backgroundColor: "rgba(156,177,154,.25)",
+        pointBackgroundColor: "#c8745a",
+        pointRadius: 4,
+        fill: true,
+        tension: 0.35
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      scales: { y: { min: 0, max: 100 } }
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { min: 0, max: 100, grid: { color: "#e8ddcb" } } }
     }
   });
 }
