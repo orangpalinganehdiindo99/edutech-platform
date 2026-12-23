@@ -173,3 +173,5 @@ button.del:hover { background: var(--terracotta); color: #fff; }
 .bdg.got { background: var(--card); opacity: 1; box-shadow: 0 3px 10px rgba(74,59,50,.08); }
 .bdg .ic { display: block; font-size: 1.4rem; line-height: 1.3; }
 .bdg small { display: block; font-size: .62rem; line-height: 1.2; color: var(--brown); }
+#btn-reset { background: none; color: var(--brown-soft); font-weight: 500; font-size: .85rem; text-decoration: underline; margin: .2rem 0 0; padding: .4rem; }
+#btn-reset:hover { background: none; color: var(--terracotta); }

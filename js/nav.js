@@ -1,3 +1,5 @@
+import "./security.js";
+
 const tabs = document.querySelectorAll(".tabbar button");
 const panes = document.querySelectorAll(".tab");
 
