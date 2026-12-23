@@ -12,6 +12,7 @@ import { setContext, initAssistant } from "./assistant.js";
 import { setQuizContext, initQuiz } from "./quiz.js";
 import { seedStarter } from "./seed.js";
 import { renderRecommendations } from "./recommend.js";
+import { renderGamify } from "./gamify.js";
 
 const $ = (id) => document.getElementById(id);
 const showMsg = (t) => { $("msg").textContent = t; };
@@ -174,6 +175,7 @@ async function render() {
   renderDashboard(subjects, sessions);
   setQuizContext(currentUid, subjects, topics, questions, quizzes);
   renderRecommendations(subjects, sessions, topics, questions, quizzes);
+  renderGamify(sessions, topics, quizzes);
   setContext(subjects, sessions, topics, quizzes);
 }
 
